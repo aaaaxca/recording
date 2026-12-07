@@ -183,6 +183,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
 .pin-on .two>.card,.pin-on .cols3>.card{opacity:.3;transition:opacity .35s ease}
 .pin-on .two>.card.active,.pin-on .cols3>.card.active{opacity:1}
 @media (prefers-reduced-motion: reduce){.pin-on .two>.card,.pin-on .cols3>.card{transition:none}}
+.rules-in{margin-top:56px}
 </style>
 </head>
 <body>
@@ -285,10 +286,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--rec)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.01"/></svg>
     <div><b>OBS 설정은 절대 변경하지 마세요.</b> 실수로 바꿨다면 반드시 원래대로 되돌려 놓으세요. 설정이 달라지면 다음 수업 녹화가 잘못될 수 있습니다. 되돌리는 방법을 모르면 이주형 학과장에게 알려주세요.</div>
   </div>
-  </div></div></div>
-</section>
-
-<section id="rules" class="wrap">
+<div id="rules" class="rules-in">
   <div class="eyebrow"><i></i>꼭 지켜야 할 것</div>
   <h2>일곱 가지 기준</h2>
   <div class="rules">
@@ -300,7 +298,10 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
     <div class="rule"><small>보관 기간</small><strong>업로드 후 1주일</strong><p>1주일이 지난 영상은 삭제합니다.</p></div>
     <div class="rule"><small>공유 방식</small><strong>보기 전용</strong><p>내 수업 폴더 링크만 학생에게 전달합니다.</p></div>
   </div>
+</div>
+  </div></div></div>
 </section>
+
 
 <section id="flow" class="wrap">
   <div class="eyebrow"><i></i>순서</div>
@@ -436,7 +437,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
       if (ok && fit){
         var avail = window.innerHeight - 56 - 28;
         var k = Math.min(1, avail / inner.offsetHeight);
-        if (k < 0.72) ok = false;
+        if (k < 0.6) ok = false;
         else if (k < 1) inner.style.zoom = k;
       }
       pinned = ok;
