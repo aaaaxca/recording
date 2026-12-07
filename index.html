@@ -99,9 +99,12 @@ nav.top a:hover{color:var(--ink)}
 .flow li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 20px 22px;position:relative}
 .flow li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:900;margin-bottom:14px;font-variant-numeric:tabular-nums}
 .flow li:last-child::before{background:var(--rec);color:#fff}
-.flow li:last-child{grid-column:1/-1}
+.flow li:last-child{grid-column:span 2}
 .flow b{display:block;font-size:18px;margin-bottom:4px}
 .flow p{color:var(--muted);font-size:15px}
+.flow ul.sub{list-style:disc;margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.flow ul.sub li{display:list-item;counter-increment:none;background:none;border:0;border-radius:0;padding:0 0 4px;position:static}
+.flow ul.sub li::before{content:none}
 code,.mono{font-family:var(--font-mono);font-size:.92em;background:var(--soft);padding:2px 7px;border-radius:6px;word-break:break-all}
 
 /* steps lists */
@@ -160,7 +163,26 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
   .hero-grid,.two,.cols3{grid-template-columns:1fr}
   .flow{grid-template-columns:1fr 1fr}
 }
-@media (max-width:520px){ .flow{grid-template-columns:1fr} section{padding-top:56px} }
+@media (max-width:520px){ .flow{grid-template-columns:1fr} .flow li:last-child{grid-column:auto} section{padding-top:56px} }
+.pin-spacer{display:none}
+.pin-on .pin-spacer{display:block;height:calc(var(--steps,1) * 30vh)}
+#whyTrack.pin-on{height:auto}
+#whyTrack.pin-on .pin-stick{padding-top:0}
+#whyTrack.pin-on #why{padding-top:20px}
+#whyTrack.pin-on #folders{padding-top:0}
+#whyTrack #why{padding-bottom:0}
+#whyTrack #folders{padding-top:0}
+#whyTrack .two{margin-bottom:0;gap:0}
+#whyTrack .two>.card{border-radius:16px 16px 0 0;border-bottom:0}
+#whyTrack .two>.card:first-child{border-top-right-radius:0;border-right-width:0}
+#whyTrack .two>.card:last-child{border-top-left-radius:0}
+#whyTrack .board{border-top-left-radius:0;border-top-right-radius:0;border-top:2px solid var(--ink)}
+@media (max-width:820px){#whyTrack .two{gap:0}#whyTrack .two>.card:first-child{border-top-right-radius:16px;border-right-width:1px}#whyTrack .two>.card:last-child{border-top-left-radius:16px;border-top:1px solid var(--line)}#whyTrack .two>.card:first-child{border-radius:16px 16px 0 0}#whyTrack .two>.card:last-child{border-radius:0}}
+.pin-on{position:relative;height:calc(100vh + var(--steps,1) * 30vh)}
+.pin-on .pin-stick{position:sticky;top:56px;padding-top:20px}
+.pin-on .two>.card,.pin-on .cols3>.card{opacity:.3;transition:opacity .35s ease}
+.pin-on .two>.card.active,.pin-on .cols3>.card.active{opacity:1}
+@media (prefers-reduced-motion: reduce){.pin-on .two>.card,.pin-on .cols3>.card{transition:none}}
 </style>
 </head>
 <body>
@@ -197,15 +219,15 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
 </header>
 
 <main>
+<div class="pin-track" id="whyTrack" style="--steps:1"><div class="pin-stick">
 <section id="why" class="wrap">
   <div class="eyebrow"><i></i>왜 하나요</div>
   <h2>놓친 수업을 다시 볼 수 있게 합니다</h2>
   <div class="two">
-    <div class="card"><span class="tag">사업부</span><h3>환불을 줄입니다</h3><p>수업을 따라가지 못해 그만두는 학생의 환불을 줄이기 위해서입니다.</p></div>
     <div class="card"><span class="tag">교육부</span><h3>다시 볼 수 있게 합니다</h3><p>놓친 내용이나 이해가 늦은 부분을 학생이 다시 볼 수 있게 합니다. 비대면 수강생도 포함됩니다.</p></div>
+    <div class="card"><span class="tag">사업부</span><h3>환불을 줄입니다</h3><p>수업을 따라가지 못해 그만두는 학생의 환불을 줄이기 위해서입니다.</p></div>
   </div>
 </section>
-
 <section id="folders" class="wrap">
   <div class="board">
     <div class="board-head">
@@ -226,8 +248,11 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
     </div>
   </div>
 </section>
+</div><div class="pin-spacer"></div></div>
+
 
 <section id="obs" class="wrap">
+  <div class="pin-track" id="obsTrack" style="--steps:2"><div class="pin-stick"><div class="pin-inner">
   <div class="eyebrow"><i></i>녹화 방법</div>
   <h2>시작과 중지만 누르면 됩니다</h2>
   <p class="lead">강의장 PC의 OBS는 이미 세팅되어 있습니다.</p>
@@ -260,62 +285,39 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--rec)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.01"/></svg>
     <div><b>OBS 설정은 절대 변경하지 마세요.</b> 실수로 바꿨다면 반드시 원래대로 되돌려 놓으세요. 설정이 달라지면 다음 수업 녹화가 잘못될 수 있습니다. 되돌리는 방법을 모르면 이주형 학과장에게 알려주세요.</div>
   </div>
+  </div></div></div>
 </section>
 
 <section id="rules" class="wrap">
   <div class="eyebrow"><i></i>꼭 지켜야 할 것</div>
   <h2>일곱 가지 기준</h2>
   <div class="rules">
-    <div class="rule"><small>녹화 화질</small><strong>1080p · 30프레임</strong><p>OBS에 미리 세팅되어 있어 바꿀 필요가 없습니다.</p></div>
+    <div class="rule"><small>녹화 화질</small><strong>720p · 30프레임</strong><p>OBS에 미리 세팅되어 있어 바꿀 필요가 없습니다.</p></div>
     <div class="rule"><small>녹화 범위</small><strong>강사 화면 + 음성만</strong><p>학생 얼굴과 웹캠은 녹화하지 않습니다.</p></div>
     <div class="rule no"><small>편집</small><strong>하지 않음</strong><p>녹화한 그대로 업로드합니다.</p></div>
     <div class="rule"><small>업로드 시점</small><strong>수업 당일</strong><p>수업이 끝나면 그날 안에 올립니다.</p></div>
     <div class="rule"><small>업로드 위치</small><strong>내 수업 폴더</strong><p>SBS아카데미 녹화본 → 학과 폴더 → 내 수업 폴더</p></div>
     <div class="rule"><small>보관 기간</small><strong>업로드 후 1주일</strong><p>1주일이 지난 영상은 삭제합니다.</p></div>
-    <div class="rule"><small>공유 방식</small><strong>보기 전용</strong><p>다운로드 불가. 내 수업 폴더 링크만 학생에게 전달합니다.</p></div>
+    <div class="rule"><small>공유 방식</small><strong>보기 전용</strong><p>내 수업 폴더 링크만 학생에게 전달합니다.</p></div>
   </div>
 </section>
 
 <section id="flow" class="wrap">
   <div class="eyebrow"><i></i>순서</div>
-  <h2>수업마다 이 순서대로</h2>
-  <p class="lead">녹화는 시작과 중지만 누르면 됩니다. 올리는 일은 내 수업 폴더 안에만 합니다.</p>
+  <h2>녹화가 끝나면 이 순서대로</h2>
+  <p class="lead">업로드 순서입니다. 올리는 일은 내 수업 폴더 안에만 합니다.</p>
   <ol class="flow">
-    <li><b>녹화 시작</b><p>수업 시작 전 OBS를 켜고 <b style="display:inline">녹화 시작</b>을 누릅니다.</p></li>
-    <li><b>녹화 중지</b><p>수업이 끝나면 <b style="display:inline">녹화 중지</b>를 누릅니다.</p></li>
     <li><b>파일 이름 바꾸기</b><p>동영상 폴더에서 이름을 바꿉니다.<br><code>20261203_마야_5회차</code></p></li>
-    <li><b>내 수업 폴더에 올리기</b><p>sbsansan4 또는 편집 권한을 받은 본인 계정으로 내 수업 폴더 안에 파일을 끌어다 놓습니다. 학과 폴더나 최상위 폴더에는 올리지 않습니다.</p></li>
-    <li><b>업로드 확인</b><p>업로드 완료 표시가 뜬 것을 확인한 뒤 크롬을 닫습니다.</p></li>
-    <li><b>공유 설정</b><p>올린 영상에 다운로드 차단을 설정합니다. 방법은 아래에 있습니다.</p></li>
+    <li><b>내 수업 폴더에 올리기</b><p>올리는 방법은 두 가지입니다.</p><ul class="sub"><li><b style="display:inline;font-size:inherit">sbsansan4</b> 계정으로</li><li>본인 계정으로 올리려면 <a href="https://drive.google.com/drive/folders/1A6fCZTMLnX_9b43-wMuHFWBA72e996Sm" target="_blank" rel="noopener"><b style="display:inline;font-size:inherit">SBS아카데미 녹화본 폴더</b></a>에서 편집 권한을 한 번만 요청하고 이주형 학과장에게 알려 주세요</li></ul></li>
+    <li><b>업로드 확인</b><p>오른쪽 아래 <b style="display:inline;font-size:inherit">업로드 1개 완료</b>가 뜰 때까지 크롬을 닫지 않습니다. 3시간 영상 약 1~1.5GB, 1분 안팎입니다.</p></li>
+    <li><b>다운로드 차단 설정</b><p>학생이 영상을 내려받지 못하게 합니다. 올린 영상 우클릭 → 공유 → 톱니바퀴 → <b style="display:inline;font-size:inherit">다운로드, 인쇄, 복사 옵션 표시</b> 체크 해제 → 완료. 여러 개면 Ctrl로 한꺼번에 선택합니다.</p></li>
     <li><b>PC 원본 삭제</b><p>드라이브에 영상이 올라간 것을 확인했으면 동영상 폴더의 원본 파일을 지웁니다. 지우지 않으면 강의장 PC 용량을 계속 차지합니다.</p></li>
   </ol>
   <h3 style="margin-top:56px;font-size:clamp(22px,3vw,28px);font-weight:900">내 수업 폴더 안에만 올립니다</h3>
-  <p class="eyebrow" style="margin:8px 0 0">순서 4 · 5 · 6 · 7 자세히</p>
-  <p class="lead">강의장 크롬의 sbsansan4 계정으로 올리거나(방법 1)<br>편집 권한을 받은 본인 구글 계정으로 올립니다(방법 2).</p>
   <div class="path" aria-label="폴더 경로">
     <div class="f"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/></svg>SBS아카데미 녹화본</div><span class="arr">→</span>
     <div class="f"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/></svg>내 학과 폴더</div><span class="arr">→</span>
     <div class="f me"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/></svg>내 수업 폴더 (여기에 업로드)</div>
-  </div>
-  <div class="two">
-    <div class="card"><span class="tag">방법 1 · sbsansan4 계정</span>
-      <ol class="steps">
-        <li>크롬 오른쪽 위 프로필이 <b>sbsansan4@gmail.com</b>인지 확인하고 drive.google.com을 엽니다.</li>
-        <li>위 경로대로 <b>내 수업 폴더</b>까지 들어갑니다.</li>
-        <li>동영상 폴더의 영상을 크롬 화면으로 끌어다 놓습니다. 또는 <b>+ 새로 만들기 → 파일 업로드</b>를 씁니다. 오른쪽 아래 <b>업로드 1개 완료</b>가 뜰 때까지 크롬을 닫지 않습니다(3시간 영상 약 1~1.5GB, 1분 안팎).</li>
-        <li><b>공유 설정</b>: 올린 영상을 우클릭 → <b>공유 → 공유</b> → 오른쪽 위 <b>톱니바퀴</b> → <b>뷰어 및 댓글 작성자에게 다운로드, 인쇄, 복사 옵션 표시</b> 체크 해제 → 뒤로(←) → <b>완료</b>. 영상이 여러 개면 Ctrl로 모두 선택해 한꺼번에 설정할 수 있습니다.</li>
-        <li><b>PC 원본 삭제</b>: 업로드가 끝났으면 동영상 폴더의 원본 파일을 지웁니다.</li>
-      </ol>
-    </div>
-    <div class="card"><span class="tag">방법 2 · 본인 구글 계정</span>
-      <ol class="steps">
-        <li>이 페이지 위쪽 <a href="#folders"><b>내 수업 폴더 바로가기</b></a>에서 내 수업을 눌러 드라이브 폴더로 이동합니다.</li>
-        <li>처음이면 <a href="https://drive.google.com/drive/folders/1A6fCZTMLnX_9b43-wMuHFWBA72e996Sm" target="_blank" rel="noopener"><b>SBS아카데미 녹화본 폴더</b></a>에서 <b>편집 권한을 한 번만 요청</b>하고 이주형 학과장에게 알려 주세요. 승인되면 모든 수업 폴더에 업로드할 수 있습니다.</li>
-        <li>동영상 폴더의 영상을 크롬 화면으로 끌어다 놓습니다. 또는 <b>+ 새로 만들기 → 파일 업로드</b>를 씁니다. 오른쪽 아래 <b>업로드 1개 완료</b>가 뜰 때까지 크롬을 닫지 않습니다(3시간 영상 약 1~1.5GB, 1분 안팎).</li>
-        <li><b>공유 설정</b>: 올린 영상을 우클릭 → <b>공유 → 공유</b> → 오른쪽 위 <b>톱니바퀴</b> → <b>뷰어 및 댓글 작성자에게 다운로드, 인쇄, 복사 옵션 표시</b> 체크 해제 → 뒤로(←) → <b>완료</b>. 영상이 여러 개면 Ctrl로 모두 선택해 한꺼번에 설정할 수 있습니다.</li>
-        <li><b>PC 원본 삭제</b>: 업로드가 끝났으면 동영상 폴더의 원본 파일을 지웁니다.</li>
-      </ol>
-    </div>
   </div>
   <div class="card" style="margin-top:16px"><span class="tag">주의할 점</span>
     <ol class="steps" style="list-style:disc">
@@ -329,18 +331,8 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
 <section id="share" class="wrap">
   <div class="eyebrow"><i></i>배포 방법</div>
   <h2>학생에게 줄 링크</h2>
-  <p class="lead">학생에게 링크를 전달하는 일은 멘토가 맡습니다.</p>
-  <div class="card" style="margin-top:16px">
-    <span class="tag">링크 복사 후 전달</span>
-    <div class="path" style="margin-top:12px">
-      <div class="f">각 수업 폴더 옵션</div><span class="arr">→</span>
-      <div class="f">공유</div><span class="arr">→</span>
-      <div class="f">일반 액세스</div><span class="arr">→</span>
-      <div class="f">링크가 있는 모든 사용자 (뷰어)</div><span class="arr">→</span>
-      <div class="f me">링크 복사 후 배포</div>
-    </div>
-    <p style="margin-top:12px">폴더 이름을 우클릭하거나 폴더 이름 옆 화살표(▾)를 누르면 옵션이 열립니다. 일반 액세스의 역할이 <b>뷰어</b>인지 확인한 뒤 <b>링크 복사</b>를 누르세요.</p>
-  </div>
+  <p class="lead">학생에게 링크를 전달하는 일은 멘토가 진행합니다.</p>
+  <p style="margin-top:12px;font-size:14px;color:var(--muted)">공유 → 링크 복사 후 배포</p>
   <div class="notice bar" role="note">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--rec)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.01"/></svg>
     <div><b>내 수업 폴더 링크만 전달합니다.</b> 다른 수업 폴더의 링크는 절대 공유하지 않습니다.</div>
@@ -373,7 +365,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
         <tr><td>출력</td><td>녹화 품질</td><td>스트림과 같음</td></tr>
         <tr><td>출력</td><td>녹화 형식</td><td>하이브리드 MP4 (없으면 MKV)</td></tr>
         <tr><td>비디오</td><td>기본(캔버스) 해상도</td><td>모니터 해상도 (보통 1920x1080)</td></tr>
-        <tr><td>비디오</td><td>출력(조정된) 해상도</td><td>1920x1080</td></tr>
+        <tr><td>비디오</td><td>출력(조정된) 해상도</td><td>1280x720</td></tr>
         <tr><td>비디오</td><td>축소 필터</td><td>바이큐빅 (캔버스와 출력 해상도가 같으면 적용되지 않음)</td></tr>
         <tr><td>비디오</td><td>일반 FPS 값</td><td>30</td></tr>
         <tr><td>오디오</td><td>마이크/보조 오디오</td><td>강의장 마이크 장치</td></tr>
@@ -426,6 +418,48 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
     tabs.appendChild(b);
   });
   show(0);
+})();
+</script>
+<script>
+(function(){
+  function init(trackId, sel){
+    var track = document.getElementById(trackId);
+    if (!track) return;
+    var inner = track.querySelector(".pin-inner");
+    var fit = !!inner;
+    var items = Array.prototype.slice.call(track.querySelectorAll(sel));
+    var cur = -1, pinned = false;
+    function layout(){
+      var ok = window.innerWidth > 820;
+      if (fit) inner.style.zoom = "";
+      track.classList.toggle("pin-on", ok);
+      if (ok && fit){
+        var avail = window.innerHeight - 56 - 28;
+        var k = Math.min(1, avail / inner.offsetHeight);
+        if (k < 0.72) ok = false;
+        else if (k < 1) inner.style.zoom = k;
+      }
+      pinned = ok;
+      track.classList.toggle("pin-on", ok);
+      if (!ok){ if (fit) inner.style.zoom = ""; items.forEach(function(el){ el.classList.remove("active"); }); cur = -1; }
+      update();
+    }
+    function setActive(i){
+      if (i === cur) return; cur = i;
+      items.forEach(function(el, k){ el.classList.toggle("active", k === i); });
+    }
+    function update(){
+      if (!pinned) return;
+      var scrolled = -track.getBoundingClientRect().top + 56;
+      var step = Math.round(scrolled / (window.innerHeight * 0.30));
+      setActive(Math.max(0, Math.min(items.length - 1, step)));
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", layout);
+    layout();
+  }
+  init("whyTrack", ".two>.card");
+  init("obsTrack", ".cols3>.card");
 })();
 </script>
 </body>
