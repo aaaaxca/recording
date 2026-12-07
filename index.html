@@ -183,7 +183,10 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
 .pin-on .two>.card,.pin-on .cols3>.card{opacity:.3;transition:opacity .35s ease}
 .pin-on .two>.card.active,.pin-on .cols3>.card.active{opacity:1}
 @media (prefers-reduced-motion: reduce){.pin-on .two>.card,.pin-on .cols3>.card{transition:none}}
-.rules-in{margin-top:56px}
+.rules-in{margin-top:28px}
+.rules-in .rules{margin-top:16px}
+.rules-in .eyebrow{margin-bottom:8px}
+.rules-rest .rules{margin-top:14px}
 </style>
 </head>
 <body>
@@ -294,13 +297,16 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
     <div class="rule"><small>녹화 범위</small><strong>강사 화면 + 음성만</strong><p>학생 얼굴과 웹캠은 녹화하지 않습니다.</p></div>
     <div class="rule no"><small>편집</small><strong>하지 않음</strong><p>녹화한 그대로 업로드합니다.</p></div>
     <div class="rule"><small>업로드 시점</small><strong>수업 당일</strong><p>수업이 끝나면 그날 안에 올립니다.</p></div>
-    <div class="rule"><small>업로드 위치</small><strong>내 수업 폴더</strong><p>SBS아카데미 녹화본 → 학과 폴더 → 내 수업 폴더</p></div>
-    <div class="rule"><small>보관 기간</small><strong>업로드 후 1주일</strong><p>1주일이 지난 영상은 삭제합니다.</p></div>
-    <div class="rule"><small>공유 방식</small><strong>보기 전용</strong><p>내 수업 폴더 링크만 학생에게 전달합니다.</p></div>
   </div>
 </div>
   </div></div></div>
 </section>
+<div class="wrap rules-rest"><div class="rules">
+    <div class="rule"><small>업로드 위치</small><strong>내 수업 폴더</strong><p>SBS아카데미 녹화본 → 학과 폴더 → 내 수업 폴더</p></div>
+    <div class="rule"><small>보관 기간</small><strong>업로드 후 1주일</strong><p>1주일이 지난 영상은 삭제합니다.</p></div>
+    <div class="rule"><small>공유 방식</small><strong>보기 전용</strong><p>내 수업 폴더 링크만 학생에게 전달합니다.</p></div>
+</div></div>
+
 
 
 <section id="flow" class="wrap">
@@ -437,7 +443,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
       if (ok && fit){
         var avail = window.innerHeight - 56 - 28;
         var k = Math.min(1, avail / inner.offsetHeight);
-        if (k < 0.6) ok = false;
+        if (k < 0.8) ok = false;
         else if (k < 1) inner.style.zoom = k;
       }
       pinned = ok;
