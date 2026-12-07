@@ -183,6 +183,9 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
 .pin-on .two>.card,.pin-on .cols3>.card{opacity:.3;transition:opacity .35s ease}
 .pin-on .two>.card.active,.pin-on .cols3>.card.active{opacity:1}
 @media (prefers-reduced-motion: reduce){.pin-on .two>.card,.pin-on .cols3>.card{transition:none}}
+.hl-on .cols3>.card{opacity:.3;transition:opacity .35s ease,border-color .35s ease}
+.hl-on .cols3>.card.active{opacity:1;border-color:var(--ink)}
+@media (prefers-reduced-motion: reduce){.hl-on .cols3>.card{transition:none}}
 </style>
 </head>
 <body>
@@ -459,6 +462,27 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
     layout();
   }
   init("whyTrack", ".two>.card");
+})();
+</script>
+<script>
+(function(){
+  var sec = document.getElementById("obsTrack");
+  if (!sec) return;
+  var row = sec.querySelector(".cols3");
+  var cards = Array.prototype.slice.call(row.children);
+  function update(){
+    var on = window.innerWidth > 820;
+    sec.classList.toggle("hl-on", on);
+    if (!on){ cards.forEach(function(c){ c.classList.remove("active"); }); return; }
+    var vh = window.innerHeight, top = row.getBoundingClientRect().top;
+    var start = vh * 0.85, end = vh * 0.1;
+    var t = Math.max(0, Math.min(1, (start - top) / (start - end)));
+    var i = Math.min(cards.length - 1, Math.floor(t * cards.length));
+    cards.forEach(function(c, k){ c.classList.toggle("active", k === i); });
+  }
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
 })();
 </script>
 </body>
